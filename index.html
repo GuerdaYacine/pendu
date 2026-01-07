@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendu</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section id="menuSection" class="card">
+        <h1>Pendu</h1>
+        <div class="difficulty-grid">
+          <label class="radio-card">
+            <input type="radio" name="difficulty" value="easy" checked />
+            <div class="radio-content">
+              <span>Facile</span><small>(10 vies - 4 à 6 lettres)</small>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="difficulty" value="medium" />
+            <div class="radio-content">
+              <span>Moyen</span><small>(7 vies - 6 à 8 lettres)</small>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="difficulty" value="hard" />
+            <div class="radio-content">
+              <span>Difficile</span><small>(6 vies - 8 à 15 lettres)</small>
+            </div>
+          </label>
+        </div>
+        <div class="button-group">
+          <button id="playBtn" class="btn btn-primary">Jouer</button>
+          <button id="scoresBtn" class="btn btn-outline">Scores</button>
+        </div>
+      </section>
+
+      <section id="gameSection" class="card hidden">
+        <div class="game-header">
+          <span id="currentDifficulty" class="badge"></span>
+          <span class="lives-text"
+            >Vies : <strong id="livesCount"></strong
+          ></span>
+        </div>
+
+        <div class="hangman-draw">
+          <svg viewBox="0 0 100 100" class="hangman-svg">
+            <path
+              d="M20 90 L80 90 M30 90 L30 10 L70 10 L70 20"
+              class="draw-line"
+            />
+            <circle cx="70" cy="28" r="8" class="part head" />
+            <line x1="70" y1="36" x2="70" y2="60" class="part body" />
+            <line x1="70" y1="40" x2="55" y2="50" class="part left-arm" />
+            <line x1="70" y1="40" x2="85" y2="50" class="part right-arm" />
+            <line x1="70" y1="60" x2="55" y2="75" class="part left-leg" />
+            <line x1="70" y1="60" x2="85" y2="75" class="part right-leg" />
+          </svg>
+        </div>
+
+        <div id="wordDisplay" class="word-display"></div>
+        <div id="keyboard" class="keyboard"></div>
+
+        <div id="gameOver" class="modal hidden">
+          <div class="modal-content">
+            <h2 id="gameOverTitle"></h2>
+            <p id="gameOverText"></p>
+            <div class="button-group">
+              <button id="replayBtn" class="btn btn-primary">Rejouer</button>
+              <button id="menuBtn" class="btn btn-outline">Menu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scoreSection" class="card hidden">
+        <h2>Historique</h2>
+        <div id="scoresList" class="scores-list"></div>
+        <div class="button-group">
+          <button id="backToMenuBtn" class="btn btn-outline">Retour</button>
+          <button id="clearHistoryBtn" class="btn btn-danger">Effacer</button>
+        </div>
+      </section>
+    </main>
+    <script src="src/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+:root {
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --primary: #2d3436;
+    --accent: #0984e3;
+    --danger: #d63031;
+    --success: #00b894;
+    --text: #2d3436;
+    --border: #dfe6e9;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container { width: 100%; max-width: 500px; padding: 20px; }
+
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.hidden { display: none !important; }
+
+/* Boutons */
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn:active { transform: scale(0.95); }
+.btn-primary { background: var(--primary); color: white; }
+.btn-outline { background: transparent; border: 2px solid var(--border); }
+.btn-danger { background: #fff5f5; color: var(--danger); border: 1px solid var(--danger); }
+
+.button-group { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+
+/* Difficulté */
+.difficulty-grid { display: grid; gap: 10px; margin-bottom: 20px; }
+.radio-card { cursor: pointer; }
+.radio-card input { display: none; }
+.radio-content {
+    padding: 15px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.radio-card input:checked + .radio-content {
+    border-color: var(--accent);
+    background: #f0f7ff;
+}
+
+/* Jeu */
+.word-display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.letter-box {
+    width: 30px;
+    border-bottom: 3px solid var(--border);
+    height: 40px;
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(35px, 1fr));
+    gap: 8px;
+}
+.key {
+    padding: 10px 5px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.key.correct { background: var(--success); color: white; border-color: var(--success); }
+.key.wrong { background: var(--danger); color: white; border-color: var(--danger); }
+.key:disabled { opacity: 0.6; cursor: default; }
+
+/* Pendu SVG */
+.hangman-draw { height: 150px; margin: 20px auto; }
+.hangman-svg { height: 100%; }
+.draw-line { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; }
+.part { fill: none; stroke: var(--danger); stroke-width: 3; opacity: 0; transition: opacity 0.3s; }
+.part.visible { opacity: 1; }
+
+/* Modal Game Over */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center;
+}
+.modal-content { background: white; padding: 2rem; border-radius: 16px; max-width: 300px; }
+
+.scores-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
